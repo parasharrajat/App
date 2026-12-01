@@ -164,7 +164,7 @@ function CategorySettingsPage({route: {params, name}, navigation}: CategorySetti
             showCannotDeleteOrDisableLastCategoryModal();
             return;
         }
-        // Only Control enforces category visibility per member; Collect ignores restrictions retained after a downgrade.
+        // Category visibility is Control-only (restrictions are cleared on downgrade), so on Collect every category is visible to everyone and this member check would wrongly block disabling the last one.
         if (!value && isControlPolicy(policy)) {
             const membersWithoutVisibleCategories = getMembersWithoutVisibleCategories(policyCategories, [policyCategory.name], policyMemberAccountIDs);
             if (membersWithoutVisibleCategories.length > 0) {

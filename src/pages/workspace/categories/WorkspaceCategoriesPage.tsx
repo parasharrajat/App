@@ -241,7 +241,7 @@ function WorkspaceCategoriesPage({route}: WorkspaceCategoriesPageProps) {
             return;
         }
 
-        // Only Control enforces category visibility per member; Collect ignores restrictions retained after a downgrade.
+        // Category visibility is Control-only (restrictions are cleared on downgrade), so on Collect every category is visible to everyone and this member check would wrongly block disabling the last one.
         if (!enabled && isControlPolicy(policy)) {
             const membersWithoutVisibleCategories = getMembersWithoutVisibleCategories(policyCategories, [category.name], policyMemberAccountIDs);
             if (membersWithoutVisibleCategories.length > 0) {
@@ -490,7 +490,7 @@ function WorkspaceCategoriesPage({route}: WorkspaceCategoriesPageProps) {
                         return acc;
                     }, {});
                 const isDisablingLastEnabledCategory = isDisablingOrDeletingLastEnabledCategory(policy, policyCategories, selectedCategoriesObject);
-                // Only Control enforces category visibility per member; an empty list skips this guard on Collect despite retained restrictions.
+                // Category visibility is Control-only (restrictions are cleared on downgrade), so on Collect every category is visible to everyone; an empty list skips this member check.
                 const membersWithoutVisibleCategories = isControlPolicy(policy) ? getMembersWithoutVisibleCategories(policyCategories, enabledCategories, policyMemberAccountIDs) : [];
                 options.push({
                     icon: icons.Close,
